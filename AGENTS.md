@@ -1,39 +1,56 @@
+---
+type: ssot
+owner: governance-team
+last_updated: 2026-12-16
+last-reviewed: 2026-12-16
+lifecycle: entry
+status: active
+---
+
 # AGENTS.md — Swarm Engine
 
-> eCOS v5 群体智能调度引擎 · 多 Agent 协作 + 任务分解 + 结果聚合
+> 群体智能引擎 —— 拍卖 / 竞价 / DAG / 生命周期的多智能体任务编排
 
-## Quick Commands
+## Role
 
-```bash
-cd projects/swarm-engine
-uv run pytest tests/ -q
-uv run ruff check src/
-```
+- Layer: L2
+- Stack: Python / uv / pytest
+- Responsibility: 群体智能引擎 —— 拍卖 / 竞价 / DAG / 生命周期的多智能体任务编排
 
-## Architecture
+## Before Editing
 
-群体智能调度层，与 AetherForge 蜂群体系协同：
+1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
+2. Check `git status --short` inside this project and at the workspace root.
+3. Read the specific source or tests you are about to change.
+4. Prefer project-local commands and targeted tests.
 
-```
-aetherforge/                  ── 蜂群核心引擎
-aetherforge-swarm-ext/        ── 扩展模块
-swarm-engine/                 ── 群体智能调度（本仓）
-```
-
-### 能力
-
-- **任务分解** — 复杂任务自动分解为子任务
-- **Agent 分配** — 按能力路由子任务到合适 Agent
-- **结果聚合** — 多 Agent 结果归并、冲突解决
-- **进度追踪** — 子任务 DAG 状态管理和可视化
-
-## Dependencies
-
-- Python >=3.10, uv
-- 依赖 aetherforge 消息协议
-
-## Testing
+## Commands
 
 ```bash
 uv run pytest tests/ -q
+uv run python -m swarm_engine --help
 ```
+
+## Key Files
+
+```
+src/swarm_engine/
+tests/
+pyproject.toml
+```
+
+## Always Do
+
+- 改动前读相关源码与测试；跑项目本地测试。
+- 新增/修改 SSOT 类文件后同步引用与索引。
+- 保持文档 frontmatter 的 `last_updated` 与实际一致。
+
+## Never Do
+
+- 不提交密钥/个人身份/绝对本机路径（用环境变量或 `~`）。
+- 不绕过 git hooks（`--no-verify` 等）；钩子失败修根因。
+- 不硬编码易变事实（端口、健康数值、计数）到文档。
+
+## Resources
+
+- [README.md](README.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)

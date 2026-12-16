@@ -2,73 +2,40 @@
 type: ssot
 owner: governance-team
 last_updated: 2026-12-16
-last-reviewed: 2026-09-18
-
+last-reviewed: 2026-12-16
 lifecycle: entry
 status: active
 ---
 
-# aetherforge — Architecture
+# Swarm Engine — Architecture
 
-> **Layer**: X 横切框架
-> **Role**: 算力网格 + LLM 网关 + 群体智能引擎
-> **Stack**: Python 3.13+, uv workspace, hatchling, fastmcp
-> **Health**: See local CI and package-level verification
-> **SSOT**: 运行时健康、包级成熟度、能力并入状态以本项目 CI、本地验证和 workspace governance SSOT 为准
-> **Note**: LLM Gateway 能力已于 2026-06-16 从 `projects/llm-gateway/` 并入 `packages/gateway/`
->
-> 系统全景参见：[`../../docs/PANORAMA.md`](../../docs/PANORAMA.md)
+> **Layer**: L1 运行时（编排）
+> **Role**: 群体智能引擎 —— 拍卖 / 竞价 / DAG / 生命周期 / 经济账本的多智能体任务编排
+> **Stack**: Python 3.10+ / uv / pytest
 
----
+## 模块
 
-## 1. 内部架构
+| 模块 | 职责 |
+|:-----|:-----|
+| `auctioneer` / `bidder` | 市场化任务分配（多 Agent 竞价） |
+| `dag` | 任务依赖图编排 |
+| `lifecycle_manager` | 全生命周期（状态机 / 治理 / 持久化 / 看门狗） |
+| `economy_seed` | EnergyLedger 经济账本 / 资源核算 |
+| `conflict_resolution` | CRDT 冲突解决（LWW / ORSet / VectorClock） |
+| `semantic_orchestrator` | 语义编排 / 意图分类 / 路由 |
+| `worker_dispatcher` | Worker 分发 / 执行 / 监控 |
+| `event_bus` | 事件总线 / 消息代理 |
 
-```mermaid
-
-graph TB
-    CLI[aetherforge CLI]
-    MCP[aetherforge MCP]
-    GW[llm_gateway]
-    Mesh[compute_mesh]
-    Swarm[swarm_engine]
-    Providers[LLM Providers]
-    Nodes[Compute Nodes]
-
-    CLI --> GW
-    CLI --> Mesh
-    CLI --> Swarm
-    MCP --> GW
-    GW --> Providers
-    Mesh --> Nodes
-    Swarm --> Mesh
+## 目录结构
 
 ```
-
-## 2. 入口
-
-| Type | Entry | Port / Notes |
-|:--|:--|:--|
-| CLI | `aetherforge` | gateway/mesh/swarm subcommands |
-| MCP stdio | `aetherforge-mcp` | forge_generate, forge_mesh_status, ... |
-
-## 3. 核心模块
-
-| Module | Responsibility |
-|:--|:--|
-| `src/aetherforge/cli.py` | Unified CLI dispatcher |
-| `src/aetherforge/mcp_server.py` | Aggregated MCP server |
-| `packages/gateway/src/llm_gateway/` | LLM provider routing / fallback (target SSOT) |
-| `packages/gateway/src/llm_gateway/_legacy/` | Migrated code from `projects/llm-gateway/` |
-| `packages/gateway/MERGE-CHECKLIST.md` | Capability merge roadmap |
-| `packages/mesh/src/compute_mesh/` | Compute node discovery / scheduler |
-| `packages/swarm/src/swarm_engine/` | Swarm orchestration |
-
-## 4. 测试
-
-```bash
-cd projects/aetherforge && make test
+omostation-swarm-engine/
+├── src/swarm_engine/    # 上述各模块
+├── tests/
+├── pyproject.toml
+└── README.md
 ```
 
-## 架构概览
+## 备注
 
-参见工作区架构概览图：[`../../docs/ARCHITECTURE-DIAGRAM.md`](../../docs/ARCHITECTURE-DIAGRAM.md)
+前身为 `engine_core`，从 SharedBrain `D_Execution` 提取。
