@@ -17,6 +17,9 @@ last-reviewed: 2026-12-16
 
 > L1 · 群体智能引擎 —— 拍卖 / 竞价 / DAG / 生命周期 / 经济账本的多智能体任务编排框架。
 
+
+> 📖 **上手**：[`docs/GUIDE.md`](docs/GUIDE.md) · ▶️ **可运行示例**：[`examples/`](examples/)
+
 ## What It Owns
 
 多智能体任务编排：市场化任务分配（auctioneer/bidder）、依赖图编排（DAG）、全生命周期管理、经济账本（EnergyLedger）、CRDT 冲突解决、语义编排、Worker 分发与事件总线。
