@@ -1,8 +1,8 @@
 """swarm_engine 基础测试"""
 
-from swarm_engine import __init__
-from swarm_engine.core import dag
-from swarm_engine.core import router
+import swarm_engine
+from swarm_engine import dag
+from swarm_engine import router
 
 
 class TestSwarmEngineInit:
@@ -10,7 +10,7 @@ class TestSwarmEngineInit:
     
     def test_import(self):
         """测试导入"""
-        assert __init__ is not None
+        assert swarm_engine is not None
 
 
 class TestDAG:
